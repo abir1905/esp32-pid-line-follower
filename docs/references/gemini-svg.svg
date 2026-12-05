@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="100%" role="img" aria-label="Circuit diagram of the ESP32 PID Line Follower Robot with 12V battery, L298N motor driver, N20 motors, and QTR-8RC sensor array">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="currentColor" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--danger, #e53935)" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--success, #2e7d32)" />
+    </marker>
+  </defs>
+
+  
+  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor">ESP32 PID Line Follower Bot — Hardware Schematic</text>
+
+  
+  <rect x="30" y="65" width="170" height="90" rx="8" fill="var(--danger, #e53935)" fill-opacity="0.1" stroke="var(--danger, #e53935)" stroke-width="2" />
+  <text x="115" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">3S LiPo Battery</text>
+  <text x="115" y="112" text-anchor="middle" font-size="13" fill="currentColor">11.1V – 12.6V DC</text>
+  <text x="188" y="98" text-anchor="end" font-size="12" font-weight="bold" fill="var(--danger, #e53935)">+12V</text>
+  <text x="188" y="138" text-anchor="end" font-size="12" font-weight="bold" fill="currentColor">GND (-)</text>
+
+  
+  <rect x="275" y="55" width="235" height="250" rx="8" fill="var(--accent, #1e88e5)" fill-opacity="0.1" stroke="var(--accent, #1e88e5)" stroke-width="2" />
+  <text x="392" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">L298N Motor Driver</text>
+  <text x="392" y="98" text-anchor="middle" font-size="12" fill="currentColor">(Onboard 7805 5V Regulator)</text>
+
+  
+  <text x="287" y="122" text-anchor="start" font-size="12" font-weight="bold" fill="var(--danger, #e53935)">12V IN</text>
+  <text x="287" y="144" text-anchor="start" font-size="12" font-weight="bold" fill="currentColor">GND</text>
+  <line x1="285" y1="158" x2="500" y2="158" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4,3" />
+  <text x="287" y="182" text-anchor="start" font-size="12" fill="currentColor">OUT1 / OUT2</text>
+  <text x="287" y="255" text-anchor="start" font-size="12" fill="currentColor">OUT3 / OUT4</text>
+
+  
+  <text x="498" y="122" text-anchor="end" font-size="12" font-weight="bold" fill="var(--danger, #e53935)">5V OUT</text>
+  <text x="498" y="144" text-anchor="end" font-size="12" font-weight="bold" fill="currentColor">GND</text>
+  <line x1="285" y1="158" x2="500" y2="158" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4,3" />
+  <text x="498" y="182" text-anchor="end" font-size="12" fill="currentColor">ENA (PWM A)</text>
+  <text x="498" y="202" text-anchor="end" font-size="12" fill="currentColor">IN1 / IN2</text>
+  <text x="498" y="232" text-anchor="end" font-size="12" fill="currentColor">ENB (PWM B)</text>
+  <text x="498" y="252" text-anchor="end" font-size="12" fill="currentColor">IN3 / IN4</text>
+  <text x="392" y="290" text-anchor="middle" font-size="11" fill="currentColor">[5V-EN Jumper Installed]</text>
+
+  
+  
+  <rect x="30" y="190" width="170" height="65" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.8" />
+  <text x="115" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Left N20 Motor</text>
+  <text x="115" y="236" text-anchor="middle" font-size="12" fill="currentColor">DC Gear Motor + Wheel</text>
+
+  
+  <rect x="30" y="275" width="170" height="65" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.8" />
+  <text x="115" y="301" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Right N20 Motor</text>
+  <text x="115" y="321" text-anchor="middle" font-size="12" fill="currentColor">DC Gear Motor + Wheel</text>
+
+  
+  <rect x="615" y="55" width="235" height="275" rx="8" fill="var(--success, #2e7d32)" fill-opacity="0.1" stroke="var(--success, #2e7d32)" stroke-width="2" />
+  <text x="732" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">ESP32 DevKit V1</text>
+  <text x="732" y="98" text-anchor="middle" font-size="12" fill="currentColor">(3.3V Logic Microcontroller)</text>
+
+  
+  <text x="627" y="122" text-anchor="start" font-size="12" font-weight="bold" fill="var(--danger, #e53935)">VIN (5V)</text>
+  <text x="627" y="144" text-anchor="start" font-size="12" font-weight="bold" fill="currentColor">GND</text>
+  <line x1="625" y1="158" x2="840" y2="158" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4,3" />
+  <text x="627" y="182" text-anchor="start" font-size="12" fill="currentColor">GPIO 14</text>
+  <text x="627" y="202" text-anchor="start" font-size="12" fill="currentColor">GPIO 27, 26</text>
+  <text x="627" y="232" text-anchor="start" font-size="12" fill="currentColor">GPIO 25</text>
+  <text x="627" y="252" text-anchor="start" font-size="12" fill="currentColor">GPIO 33, 32</text>
+
+  
+  <line x1="625" y1="272" x2="840" y2="272" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4,3" />
+  <text x="645" y="294" text-anchor="start" font-size="12" font-weight="bold" fill="var(--success, #2e7d32)">3V3</text>
+  <text x="645" y="314" text-anchor="start" font-size="12" font-weight="bold" fill="currentColor">GND</text>
+  <text x="835" y="294" text-anchor="end" font-size="12" fill="currentColor">GPIOs 13,12,15,4,</text>
+  <text x="835" y="312" text-anchor="end" font-size="12" fill="currentColor">5,18,19,21</text>
+
+  
+  <rect x="275" y="405" width="575" height="95" rx="8" fill="var(--warning, #f57c00)" fill-opacity="0.1" stroke="var(--warning, #f57c00)" stroke-width="2" />
+  <text x="562" y="432" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Pololu QTR-8RC IR Reflectance Sensor Array (Front Mounted)</text>
+  <text x="562" y="452" text-anchor="middle" font-size="12" fill="currentColor">8× Infrared Emitter/Receiver Pairs — Detects Black Line Contrast</text>
+
+  
+  <text x="315" y="484" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--success, #2e7d32)">VCC (3.3V)</text>
+  <text x="415" y="484" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">GND</text>
+  <text x="680" y="484" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">D1   D2   D3   D4   D5   D6   D7   D8  (8-Ch Digital Bus)</text>
+
+  
+  
+  <line x1="200" y1="95" x2="270" y2="118" stroke="var(--danger, #e53935)" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="200" y1="135" x2="270" y2="140" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 275 178 L 235 178 L 235 222 L 204 222" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 275 251 L 235 251 L 235 307 L 204 307" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <line x1="510" y1="118" x2="610" y2="118" stroke="var(--danger, #e53935)" stroke-width="2" marker-end="url(#arrow-red)" />
+  <text x="560" y="112" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--danger, #e53935)">5V Power</text>
+  <line x1="510" y1="140" x2="610" y2="140" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="560" y="153" text-anchor="middle" font-size="11" fill="currentColor">Common GND</text>
+
+  
+  <line x1="615" y1="178" x2="514" y2="178" stroke="var(--accent, #1e88e5)" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="615" y1="198" x2="514" y2="198" stroke="var(--accent, #1e88e5)" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="615" y1="228" x2="514" y2="228" stroke="var(--accent, #1e88e5)" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="615" y1="248" x2="514" y2="248" stroke="var(--accent, #1e88e5)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  
+  <path d="M 640 298 L 315 298 L 315 400" fill="none" stroke="var(--success, #2e7d32)" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 640 318 L 415 318 L 415 400" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 730 405 L 730 335" fill="none" stroke="var(--warning, #f57c00)" stroke-width="2.5" marker-end="url(#arrow)" />
+  <text x="742" y="372" text-anchor="start" font-size="12" font-weight="bold" fill="currentColor">8-Wire Sensor Bus</text>
+
+  
+  <line x1="35" y1="532" x2="65" y2="532" stroke="var(--danger, #e53935)" stroke-width="2.5" />
+  <text x="72" y="536" font-size="12" fill="currentColor">12V / 5V Power</text>
+
+  <line x1="185" y1="532" x2="215" y2="532" stroke="var(--success, #2e7d32)" stroke-width="2.5" />
+  <text x="222" y="536" font-size="12" fill="currentColor">3.3V Logic Power</text>
+
+  <line x1="345" y1="532" x2="375" y2="532" stroke="var(--accent, #1e88e5)" stroke-width="2.5" />
+  <text x="382" y="536" font-size="12" fill="currentColor">PWM &amp; Direction Signals</text>
+
+  <line x1="555" y1="532" x2="585" y2="532" stroke="var(--warning, #f57c00)" stroke-width="2.5" />
+  <text x="592" y="536" font-size="12" fill="currentColor">IR Sensor Feedback</text>
+</svg>
